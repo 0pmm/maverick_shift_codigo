@@ -74,6 +74,13 @@ export const pagamentosApi = {
   listarPorOrdem: (ordemId) => data(http.get(`/pagamentos/ordem-servico/${ordemId}`))
 }
 
+// UC06 - despesas da estetica (somente Gestor)
+export const gastosApi = {
+  ...crud('/gastos'),
+  listarPorPeriodo: (inicio, fim, params) =>
+    data(http.get('/gastos/periodo', { params: { ...params, inicio, fim } }))
+}
+
 export const usuariosApi = {
   ...crud('/usuarios'),
   buscarPorNome: (nome, params) => data(http.get('/usuarios/busca', { params: { ...params, nome } }))

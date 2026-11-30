@@ -98,8 +98,25 @@ class RelatorioServiceTest {
         Map<String, Object> financeiro = (Map<String, Object>) resultado.get("financeiro");
         assertThat(financeiro)
                 .containsEntry("totalRecebido", 0.0)
-                .containsEntry("ticketMedio", 0.0);
+                .containsEntry("ticketMedio", 0.0)
+                .containsEntry("totalGastos", 0.0)
+                .containsEntry("saldo", 0.0);
         assertThat(resultado.get("geradoPor")).isNull();
+    }
+
+    @Test
+    void financeiroDescontaOsGastosDoPeriodoNoSaldo() {
+        when(relatorioDAO.quantidadePagamentos(DE, ATE)).thenReturn(2L);
+        when(relatorioDAO.totalRecebido(DE, ATE)).thenReturn(500.0);
+        when(relatorioDAO.totalGastos(DE.toLocalDate(), ATE.toLocalDate())).thenReturn(150.25);
+
+        Map<String, Object> resultado = service.gerar(TipoRelatorio.FINANCEIRO, INICIO, FIM, null);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> financeiro = (Map<String, Object>) resultado.get("financeiro");
+        assertThat(financeiro)
+                .containsEntry("totalGastos", 150.25)
+                .containsEntry("saldo", 349.75);
     }
 
     @Test
