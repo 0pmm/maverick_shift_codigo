@@ -2,6 +2,7 @@ package br.com.oficina.dao;
 
 import br.com.oficina.modelo.Agendamento;
 import br.com.oficina.modelo.Cliente;
+import br.com.oficina.modelo.Gasto;
 import br.com.oficina.modelo.MovimentacaoEstoque;
 import br.com.oficina.modelo.Pagamento;
 import br.com.oficina.modelo.Produto;
@@ -16,6 +17,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.ActiveProfiles;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -45,6 +47,16 @@ class RelatorioDAOTest {
     private ProdutoDAO produtoDAO;
     @Autowired
     private MovimentacaoEstoqueDAO movimentacaoEstoqueDAO;
+    @Autowired
+    private GastoDAO gastoDAO;
+
+    private void gasto(String categoria, double valor, LocalDate data) {
+        Gasto gasto = new Gasto();
+        gasto.setCategoria(categoria);
+        gasto.setValor(valor);
+        gasto.setData(data);
+        gastoDAO.save(gasto);
+    }
 
     private Cliente maria;
     private Cliente joao;
@@ -77,6 +89,15 @@ class RelatorioDAOTest {
     void financeiroContaSoOsPagamentosDoPeriodo() {
         assertThat(relatorioDAO.quantidadePagamentos(DE, ATE)).isEqualTo(3L);
         assertThat(relatorioDAO.totalRecebido(DE, ATE)).isEqualTo(180.0);
+    }
+
+    @Test
+    void totalGastosSomaSoAsDespesasDoPeriodo() {
+        gasto("Luz", 150.0, DENTRO.toLocalDate());
+        gasto("Aluguel", 1200.0, ATE.toLocalDate());
+        gasto("Água", 80.0, FORA.toLocalDate());
+
+        assertThat(relatorioDAO.totalGastos(DE.toLocalDate(), ATE.toLocalDate())).isEqualTo(1350.0);
     }
 
     @Test

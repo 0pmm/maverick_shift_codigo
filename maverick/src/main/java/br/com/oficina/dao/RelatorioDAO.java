@@ -4,6 +4,7 @@ import br.com.oficina.modelo.Relatorio;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -17,6 +18,10 @@ public interface RelatorioDAO extends JpaRepository<Relatorio, UUID> {
 
     @Query("select sum(p.valor) from Pagamento p where p.data between :inicio and :fim")
     Double totalRecebido(LocalDateTime inicio, LocalDateTime fim);
+
+    // UC06: despesas pagas no período (a data do gasto é só o dia)
+    @Query("select sum(g.valor) from Gasto g where g.data between :inicio and :fim")
+    Double totalGastos(LocalDate inicio, LocalDate fim);
 
     @Query("select a.status, count(a) from Agendamento a "
             + "where a.dataHora between :inicio and :fim group by a.status")

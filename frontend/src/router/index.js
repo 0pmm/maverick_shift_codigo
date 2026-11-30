@@ -23,6 +23,7 @@ const routes = [
       { path: 'servicos', name: 'servicos', component: () => import('@/views/ServicosView.vue'), meta: { title: 'Serviços' } },
       { path: 'produtos', name: 'produtos', component: () => import('@/views/ProdutosView.vue'), meta: { title: 'Produtos' } },
       { path: 'pagamentos', name: 'pagamentos', component: () => import('@/views/PagamentosView.vue'), meta: { title: 'Pagamentos' } },
+      { path: 'gastos', name: 'gastos', component: () => import('@/views/GastosView.vue'), meta: { title: 'Gastos', gestor: true } },
       { path: 'relatorios', name: 'relatorios', component: () => import('@/views/RelatoriosView.vue'), meta: { title: 'Relatórios', gestor: true } },
       { path: 'funcionarios', name: 'funcionarios', component: () => import('@/views/FuncionariosView.vue'), meta: { title: 'Funcionários', gestor: true } }
     ]

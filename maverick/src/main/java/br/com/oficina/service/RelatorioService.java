@@ -97,11 +97,17 @@ public class RelatorioService {
             total = 0.0;
         }
         double ticketMedio = quantidade == 0 ? 0 : total / quantidade;
+        Double gastos = relatorioDAO.totalGastos(de.toLocalDate(), ate.toLocalDate());
+        if (gastos == null) {
+            gastos = 0.0;
+        }
 
         Map<String, Object> financeiro = new LinkedHashMap<>();
         financeiro.put("quantidadePagamentos", quantidade);
         financeiro.put("totalRecebido", total);
         financeiro.put("ticketMedio", Math.round(ticketMedio * 100) / 100.0);
+        financeiro.put("totalGastos", gastos);
+        financeiro.put("saldo", Math.round((total - gastos) * 100) / 100.0);
         return financeiro;
     }
 

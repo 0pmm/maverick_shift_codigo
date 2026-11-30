@@ -20,6 +20,7 @@ public class SpaController {
             "/servicos",
             "/produtos",
             "/pagamentos",
+            "/gastos",
             "/relatorios",
             "/funcionarios"
     })

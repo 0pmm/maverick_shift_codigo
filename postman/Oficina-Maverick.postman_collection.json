@@ -70,6 +70,10 @@
     {
       "key": "fim",
       "value": ""
+    },
+    {
+      "key": "gastoId",
+      "value": ""
     }
   ],
   "event": [
@@ -1395,6 +1399,219 @@
       ]
     },
     {
+      "name": "UC06 - Gastos",
+      "item": [
+        {
+          "name": "Registrar gasto (despesa) do gestor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/gastos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "gastos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoria\": \"Luz\",\n  \"valor\": 150.0,\n  \"descricao\": \"Conta de luz do mês\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+                  "const g = pm.response.json();",
+                  "pm.test(\"categoria Luz e valor 150\", () => { pm.expect(g.categoria).to.eql(\"Luz\"); pm.expect(g.valor).to.eql(150); });",
+                  "pm.test(\"data preenchida com o dia atual\", () => pm.expect(g.data).to.be.a(\"string\"));",
+                  "pm.collectionVariables.set(\"gastoId\", g.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar gasto invalido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/gastos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "gastos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoria\": \"\",\n  \"valor\": -10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"aponta categoria e valor\", () => pm.expect(pm.response.json()).to.include.keys(\"categoria\", \"valor\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar gastos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/gastos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "gastos"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"lista contem o gasto registrado\", () => pm.expect(pm.response.json().content.map(g => g.id)).to.include(pm.collectionVariables.get(\"gastoId\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Funcionario tenta registrar gasto (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/gastos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "gastos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoria\": \"Luz\",\n  \"valor\": 150.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenFuncionario}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Funcionario tenta listar gastos (403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/gastos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "gastos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenFuncionario}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "UC08 - Relatorios",
       "item": [
         {
@@ -1434,7 +1651,8 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
-                  "pm.test(\"tem as 4 partes\", () => pm.expect(pm.response.json()).to.include.keys(\"financeiro\", \"servicos\", \"produtos\", \"clientes\"));"
+                  "pm.test(\"tem as 4 partes\", () => pm.expect(pm.response.json()).to.include.keys(\"financeiro\", \"servicos\", \"produtos\", \"clientes\"));",
+                  "pm.test(\"financeiro traz gastos e saldo\", () => pm.expect(pm.response.json().financeiro).to.include.keys(\"totalGastos\", \"saldo\"));"
                 ]
               }
             }
