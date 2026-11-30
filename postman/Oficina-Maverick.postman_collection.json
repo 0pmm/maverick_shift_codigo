@@ -20,6 +20,10 @@
       "value": "http://localhost:8080"
     },
     {
+      "key": "senhaGestor",
+      "value": "admin123"
+    },
+    {
       "key": "token",
       "value": ""
     },
@@ -185,7 +189,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"login\": \"admin\",\n  \"senha\": \"admin123\"\n}"
+              "raw": "{\n  \"login\": \"admin\",\n  \"senha\": \"{{senhaGestor}}\"\n}"
             },
             "auth": {
               "type": "noauth"
