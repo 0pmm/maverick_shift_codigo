@@ -1,0 +1,10 @@
+.git
+.github
+postman
+**/node_modules
+**/dist
+**/target
+**/.vscode
+**/.idea
+**/*.log
+**/.env*
