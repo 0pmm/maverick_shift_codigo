@@ -43,7 +43,9 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/error").permitAll()
                         // UC06, UC08 e UC09: exclusivos do Gestor
                         .requestMatchers("/api/usuarios/**", "/api/gastos/**", "/api/relatorios/**").hasRole("GESTOR")
-                        .anyRequest().authenticated())
+                        .requestMatchers("/api/**").authenticated()
+                        // fora de /api ficam so as telas do Vue (index.html, js, css), servidas sem login
+                        .anyRequest().permitAll())
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())));
         return http.build();
