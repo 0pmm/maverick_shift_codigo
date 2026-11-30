@@ -23,6 +23,14 @@
         <span class="muted">Ticket médio</span>
         <strong>{{ formatMoney(financeiro.ticketMedio) }}</strong>
       </div>
+      <div v-if="financeiro.totalGastos != null" class="tile card">
+        <span class="muted">Total de gastos</span>
+        <strong>{{ formatMoney(financeiro.totalGastos) }}</strong>
+      </div>
+      <div v-if="financeiro.saldo != null" class="tile card">
+        <span class="muted">Saldo (recebido − gastos)</span>
+        <strong :class="{ negativo: financeiro.saldo < 0 }">{{ formatMoney(financeiro.saldo) }}</strong>
+      </div>
       <div v-if="clientes" class="tile card">
         <span class="muted">Clientes cadastrados</span>
         <strong>{{ clientes.totalClientes }}</strong>
@@ -135,5 +143,8 @@ const mov = (produto, tipo) => produtos.value?.movimentacoesNoPeriodo?.[produto]
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
+}
+.tile strong.negativo {
+  color: var(--danger);
 }
 </style>

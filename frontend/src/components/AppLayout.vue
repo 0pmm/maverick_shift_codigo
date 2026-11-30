@@ -92,6 +92,7 @@ const groups = [
     title: 'Gestão',
     gestor: true,
     items: [
+      { to: '/gastos', label: 'Gastos', icon: 'money' },
       { to: '/relatorios', label: 'Relatórios', icon: 'chart' },
       { to: '/funcionarios', label: 'Funcionários', icon: 'badge' }
     ]
