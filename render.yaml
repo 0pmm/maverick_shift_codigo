@@ -1,0 +1,20 @@
+# Blueprint do Render: New > Blueprint > escolher este repositório
+services:
+  - type: web
+    name: maverick-shift
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: GESTOR_SENHA
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
